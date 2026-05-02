@@ -1,0 +1,51 @@
+name: Run Baltamatica Build
+description: Run Baltamatica project build tasks.
+author: Baltamatica
+
+inputs:
+  project:
+    description: Path to a Baltamatica project root.
+    required: false
+    default: "."
+  tasks:
+    description: Space-separated build tasks, for example "test package".
+    required: false
+    default: ""
+  build-file:
+    description: Optional build file path, for example build.balt.
+    required: false
+    default: ""
+  startup-options:
+    description: Additional CLI options passed before the build command.
+    required: false
+    default: "-nodesktop"
+  additional-arguments:
+    description: Additional arguments appended to the Baltamatica build command.
+    required: false
+    default: ""
+  working-directory:
+    description: Working directory for the Baltamatica process.
+    required: false
+    default: "."
+  log-file:
+    description: Path to write combined stdout and stderr.
+    required: false
+    default: ""
+  executable:
+    description: Baltamatica executable name or path. Defaults to baltamatica from PATH.
+    required: false
+    default: ""
+
+outputs:
+  exit-code:
+    description: Baltamatica process exit code.
+  log-file:
+    description: Path to the execution log, when requested.
+
+runs:
+  using: node24
+  main: dist/index.js
+
+branding:
+  icon: package
+  color: blue
